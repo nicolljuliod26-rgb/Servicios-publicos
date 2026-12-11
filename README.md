@@ -354,3 +354,5 @@ Para descargar los PDF desde Postman use *Send and Download*.
 
 En `docs/evidencias/` van las capturas (ver `docs/evidencias/LEEME.md`) y en `docs/` los tres PDF de ejemplo generados por el sistema:
 `docs/reporte_factura_ejemplo.pdf`, `docs/reporte_consumos_ejemplo.pdf`, `docs/reporte_pqrs_ejemplo.pdf`.
+
+- **[video_exposicion](https://drive.google.com/file/d/1X7tmXo8k7eoGd07yd3Icp-HmWKXf94Pg/view?usp=drivesdk)** — Video de exposición del proyecto.

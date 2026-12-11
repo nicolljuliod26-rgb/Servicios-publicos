@@ -1,0 +1,22 @@
+{
+  "name": "srv-autenticacion",
+  "version": "1.0.0",
+  "description": "Microservicio de autenticación: inicio de sesión con Google (OAuth 2.0) y emisión del JWT",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20.12.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "postgres": "^3.4.11"
+  }
+}

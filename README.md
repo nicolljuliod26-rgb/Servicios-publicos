@@ -40,7 +40,7 @@ flowchart LR
 | Autenticación | `srv-autenticacion` | 3001 | Esquema `authentication`; Google | Flujo OAuth 2.0 con Google, cuentas, códigos de un solo uso y emisión del JWT |
 | Servicios públicos | `srv-servicios` | 3000 | Esquema `servicios_publicos`; Open-Meteo | CRUD de clientes, servicios, consumos, facturas y PQRS; cálculo de la factura |
 | Reportes e IA | `srv-reportes` | 3002 | Sin base de datos; Groq | Tres PDF y textos sugeridos por IA. Obtiene los datos de `srv-servicios` por HTTP |
-| Interfaz | `frontend-react` | 5173 | Los tres microservicios | Pantallas de gestión, inicio de sesión y descarga de reportes |
+| Interfaz | `frontend-react` | 5174 | Los tres microservicios | Pantallas de gestión, inicio de sesión y descarga de reportes |
 
 **Reglas que se cumplen**
 
@@ -70,7 +70,7 @@ El proyecto se ejecuta en local:
 | srv-autenticacion | http://localhost:3001 |
 | srv-servicios | http://localhost:3000 |
 | srv-reportes | http://localhost:3002 |
-| frontend-react | http://localhost:5173 |
+| frontend-react | http://localhost:5174 |
 
 `GET /` en cada microservicio responde un JSON que confirma que está activo.
 
@@ -112,7 +112,7 @@ cp .env.example .env     # en Windows: copy .env.example .env
 npm start                # el frontend usa: npm run dev
 ```
 
-Orden recomendado: `srv-autenticacion` → `srv-servicios` → `srv-reportes` → `frontend-react`. Luego abra http://localhost:5173.
+Orden recomendado: `srv-autenticacion` → `srv-servicios` → `srv-reportes` → `frontend-react`. Luego abra http://localhost:5174.
 
 ---
 
@@ -125,13 +125,13 @@ Nunca se suben al repositorio: `.gitignore` excluye `.env`. Cada rama trae un `.
 | Variable | Ejemplo | Descripción |
 |---|---|---|
 | `PORT` | 3001 | Puerto del servicio |
-| `CORS_ORIGENES` | http://localhost:5173 | Orígenes permitidos (separados por coma) |
+| `CORS_ORIGENES` | http://localhost:5174 | Orígenes permitidos (separados por coma) |
 | `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` | pooler de Supabase | Conexión a PostgreSQL |
 | `DB_SSL` | true | Conexión cifrada |
 | `DB_PREPARE` | true | `false` solo con el pooler en modo transaction (6543) |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | — | Credenciales OAuth de Google Cloud |
 | `GOOGLE_REDIRECT_URI` | http://localhost:3001/api/auth/google/callback | Debe coincidir con la registrada en Google |
-| `APP_REDIRECT_URL` | http://localhost:5173/auth/callback | A dónde vuelve el navegador con `?codigo=` |
+| `APP_REDIRECT_URL` | http://localhost:5174/auth/callback | A dónde vuelve el navegador con `?codigo=` |
 | `JWT_SECRET` | cadena larga aleatoria | **Igual en los tres servicios** |
 | `JWT_EXPIRA` | 2h | Duración del JWT |
 | `CODIGO_EXPIRA_MINUTOS` | 5 | Vida del código de un solo uso (máx. 5) |
@@ -142,7 +142,7 @@ Nunca se suben al repositorio: `.gitignore` excluye `.env`. Cada rama trae un `.
 | Variable | Ejemplo | Descripción |
 |---|---|---|
 | `PORT` | 3000 | Puerto |
-| `CORS_ORIGENES` | http://localhost:5173 | Orígenes permitidos |
+| `CORS_ORIGENES` | http://localhost:5174 | Orígenes permitidos |
 | `DB_*` | pooler de Supabase | Igual que arriba (mismo proyecto, otro esquema) |
 | `JWT_SECRET` | — | El mismo de autenticación |
 | `CLIMA_API_URL` | https://archive-api.open-meteo.com/v1 | Dirección base de la API de clima |
@@ -157,7 +157,7 @@ Nunca se suben al repositorio: `.gitignore` excluye `.env`. Cada rama trae un `.
 | Variable | Ejemplo | Descripción |
 |---|---|---|
 | `PORT` | 3002 | Puerto |
-| `CORS_ORIGENES` | http://localhost:5173 | Orígenes permitidos |
+| `CORS_ORIGENES` | http://localhost:5174 | Orígenes permitidos |
 | `ZONA_HORARIA` | America/Bogota | Para la fecha y hora de los PDF |
 | `JWT_SECRET` | — | El mismo de autenticación |
 | `SERVICIOS_API_URL` | http://localhost:3000 | Dirección de srv-servicios |
